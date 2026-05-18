@@ -175,7 +175,7 @@ Otras ideas: ${data.featOther}
   };
 
   const handleSendToN8n = async () => {
-    const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
+    const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || "https://agenteklipo-n8n.af8j8h.easypanel.host/webhook/survey-formulario";
     if (!webhookUrl) {
       alert("La URL de n8n no está configurada. Por favor, añádela en las variables de entorno.");
       return;
