@@ -92,6 +92,48 @@ const STEPS = [
   { id: 'finish', title: 'LISTO', icon: CheckCircle },
 ];
 
+// --- Reusable Brutalist Components ---
+const BrutalInput = ({ label, value, onChange, placeholder, type = 'text', helpText }: any) => (
+  <div className="flex flex-col gap-2 mb-6">
+    <label className="text-xl font-bold uppercase tracking-wider text-brutal-white">{label}</label>
+    {helpText && <span className="text-sm font-mono text-gray-400 -mt-1">{helpText}</span>}
+    <input
+      type={type}
+      value={value}
+      onChange={e => onChange(e.target.value)}
+      placeholder={placeholder}
+      className="w-full bg-brutal-black border-4 border-brutal-white text-brutal-white p-4 font-mono text-lg focus:outline-none focus:border-brutal-red brutal-shadow transition-all"
+    />
+  </div>
+);
+
+const BrutalTextarea = ({ label, value, onChange, placeholder, helpText }: any) => (
+  <div className="flex flex-col gap-2 mb-6">
+    <label className="text-xl font-bold uppercase tracking-wider text-brutal-white">{label}</label>
+    {helpText && <span className="text-sm font-mono text-gray-400 -mt-1">{helpText}</span>}
+    <textarea
+      value={value}
+      onChange={e => onChange(e.target.value)}
+      placeholder={placeholder}
+      rows={4}
+      className="w-full bg-brutal-black border-4 border-brutal-white text-brutal-white p-4 font-mono text-lg focus:outline-none focus:border-brutal-purple brutal-shadow transition-all resize-none"
+    />
+  </div>
+);
+
+const BrutalCheckbox = ({ label, checked, onChange, name }: any) => (
+  <label className="flex items-center gap-4 p-4 border-4 border-transparent hover:border-brutal-white/20 transition-colors cursor-pointer group">
+    <input
+      type="checkbox"
+      className="brutal-checkbox"
+      checked={checked}
+      onChange={e => onChange(e.target.checked)}
+      name={name}
+    />
+    <span className="text-lg font-mono font-bold group-hover:text-brutal-red transition-colors select-none">{label}</span>
+  </label>
+);
+
 export default function App() {
   const [step, setStep] = useState(0);
   const [data, setData] = useState<FormData>(initialData);
@@ -206,47 +248,6 @@ Otras ideas: ${data.featOther}
   };
 
 
-  // --- Reusable Brutalist Components ---
-  const BrutalInput = ({ label, value, onChange, placeholder, type = 'text', helpText }: any) => (
-    <div className="flex flex-col gap-2 mb-6">
-      <label className="text-xl font-bold uppercase tracking-wider text-brutal-white">{label}</label>
-      {helpText && <span className="text-sm font-mono text-gray-400 -mt-1">{helpText}</span>}
-      <input
-        type={type}
-        value={value}
-        onChange={e => onChange(e.target.value)}
-        placeholder={placeholder}
-        className="w-full bg-brutal-black border-4 border-brutal-white text-brutal-white p-4 font-mono text-lg focus:outline-none focus:border-brutal-red brutal-shadow transition-all"
-      />
-    </div>
-  );
-
-  const BrutalTextarea = ({ label, value, onChange, placeholder, helpText }: any) => (
-    <div className="flex flex-col gap-2 mb-6">
-      <label className="text-xl font-bold uppercase tracking-wider text-brutal-white">{label}</label>
-      {helpText && <span className="text-sm font-mono text-gray-400 -mt-1">{helpText}</span>}
-      <textarea
-        value={value}
-        onChange={e => onChange(e.target.value)}
-        placeholder={placeholder}
-        rows={4}
-        className="w-full bg-brutal-black border-4 border-brutal-white text-brutal-white p-4 font-mono text-lg focus:outline-none focus:border-brutal-purple brutal-shadow transition-all resize-none"
-      />
-    </div>
-  );
-
-  const BrutalCheckbox = ({ label, checked, onChange, name }: any) => (
-    <label className="flex items-center gap-4 p-4 border-4 border-transparent hover:border-brutal-white/20 transition-colors cursor-pointer group">
-      <input
-        type="checkbox"
-        className="brutal-checkbox"
-        checked={checked}
-        onChange={e => onChange(e.target.checked)}
-        name={name}
-      />
-      <span className="text-lg font-mono font-bold group-hover:text-brutal-red transition-colors select-none">{label}</span>
-    </label>
-  );
 
   // --- Step Renders ---
   const renderStepIntro = () => (
